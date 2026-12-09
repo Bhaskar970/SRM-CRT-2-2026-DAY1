@@ -1,10 +1,51 @@
-leetcode 217
-contains duplicate
+Question - 1 
+Leetcode 283 
+Move zeroes 
+Brute force 
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int[] temp = new int[nums.length];
+        int j = 0;
+
+        for(int i = 0; i < nums.length; i++) {
+            if(nums[i] != 0){
+                temp[j] = nums[i];
+                j++;
+            }
+        }
+        for(int i = 0; i < nums.length; i++){
+            nums[i] = temp[i];
+        }
+    }
+}
+
+Optimal Approach 
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int j = 0;
+        for(int i = 0; i < nums.length; i++) {
+            if(nums[i] != 0){
+                if( i != j) {
+                    int t = nums[i];
+                    nums[i] = nums[j];
+                    nums[j] = t;
+                }
+                j++;
+            }
+        }
+    }
+}
+
+Question 2 
+Contains Duplicates 
+Leetcode 217 
+Brute force 
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        for (int i = 0; i < nums.length; i++) {
-            for (int j = i + 1; j < nums.length; j++) {
-                if (nums[i] == nums[j]) {
+        int n = nums.length;
+        for(int i = 0; i < n; i++) {
+            for(int j = i + 1; j < n; j++) {
+                if(nums[i] == nums[j]){
                     return true;
                 }
             }
@@ -13,86 +54,96 @@ class Solution {
     }
 }
 
-
-
-leetcode 283
-move zeroes
+Better 
 class Solution {
-    public void moveZeroes(int[] nums) {
-        int n = nums.length;
-        int end = n; 
+    public boolean containsDuplicate(int[] nums) {
+      Arrays.sort(nums);
 
-        int i = 0;
-        while (i < end) {
-            if (nums[i] == 0) {
-                
-                for (int k = i; k < n - 1; k++) {
-                    nums[k] = nums[k + 1];
-                }
-                nums[n - 1] = 0;
-                end--;           
-               
-            } else {
-                i++;
+      for(int i = 1; i < nums.length; i++) {
+        if(nums[i] == nums[i - 1]){
+            return true;
+        }
+      }  
+      return false;
+    }
+}
+
+Optimal 
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Set<Integer> hashset = new HashSet<>();
+        for(int i = 0; i < nums.length; i++){
+            if(!hashset.add(nums[i])){
+                return true;
             }
         }
+        return false;
     }
+}
 
-
-Leetcode 189
-rotate array
-BRUTE FORCE
+Question 3 
+Rotate Array by K 
+Leetcode 189 
+Brute fore 
 class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;
+
         k = k % n;
-        for (int step = 0; step < k; step++) {
+        
+        for(int i = 0; i < k; i++) {
             int last = nums[n - 1];
-            for (int i = n - 1; i > 0; i--) {
-                nums[i] = nums[i - 1]; // shift right by one
+
+            for(int j = n - 1; j > 0; j--) {
+                nums[j] = nums[j-1];
             }
             nums[0] = last;
         }
     }
 }
-BETTER
-Class Solution {
+
+Optimal Appraoch 
+class Solution {
     public void rotate(int[] nums, int k) {
+
         int n = nums.length;
-        k = k%n;
-        reverse(nums,0,n-1);
-        reverse(nums,0,k-1);
-        reverse(nums,k,n-1);     
+        k = k % n;
+
+        reverse(nums, 0, n - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, n - 1);
+        
     }
-    private void reverse(int[] nums,int i,int j){
-        while(i<j){
-            int temp= nums[i];
+
+    private void reverse(int[] nums, int i, int j) {
+        while(i < j) {
+            int temp = nums[i];
             nums[i] = nums[j];
             nums[j] = temp;
+            i++;
+            j--;
         }
     }
-
 }
 
-LEETCODE-238
-BRUTE FORCE
+Question - 4
+Product of array except self
+leetcode -- 238
+Brute force 
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
         int[] ans = new int[n];
-
-        for(int i = 0;i<n;i++){
+        for(int i = 0; i < n; i++) {
             int product = 1;
-            for(int j = 0;j<n;j++){
-                if(j != i){
-                    product = product *nums[j];
+            for(int j = 0; j < n; j++) {
+                if( i != j) {
+                    product = product * nums[j];
                 }
-                ans[i] = product;
-
             }
+            ans[i] = product;
         }
-        return ans;
-        
+    return ans;
+
     }
 }
-
