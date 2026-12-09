@@ -56,7 +56,7 @@ class Solution {
     }
 }
 BETTER
-lass Solution {
+Class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;
         k = k%n;
@@ -73,3 +73,26 @@ lass Solution {
     }
 
 }
+
+LEETCODE-238
+BRUTE FORCE
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n = nums.length;
+        int[] ans = new int[n];
+
+        for(int i = 0;i<n;i++){
+            int product = 1;
+            for(int j = 0;j<n;j++){
+                if(j != i){
+                    product = product *nums[j];
+                }
+                ans[i] = product;
+
+            }
+        }
+        return ans;
+        
+    }
+}
+
